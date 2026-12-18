@@ -27,6 +27,16 @@ button.modeBtn.active{background:#ffe66d;color:#3a2c00;box-shadow:0 0 10px rgba(
 <canvas id="cv" width="800" height="600"></canvas>
 <div><button id="startBtn">▶ スタート / 発射</button><button id="pauseBtn" class="sub2">⏸ 一時停止</button><button id="soundBtn" class="sub2">🔊 サウンドON</button><button id="resetBtn" class="sub2">↺ リセット</button></div>
 <div id="modeRow"><span class="modeLabel">モード切替：</span><button id="modeBaibai" class="modeBtn active">バイバイモード</button><button id="modeNormal" class="modeBtn">通常モード</button></div>
+<div id="ad-slot-start" style="margin:8px auto 0;display:flex;justify-content:center">
+<!-- admax -->
+<script src="https://adm.shinobi.jp/s/4107c007bc1c0bb67e95ca371e45a997"></script>
+<!-- admax -->
+</div>
+<div id="ad-slot-result" style="margin:8px auto 0;display:none;justify-content:center">
+<!-- admax -->
+<script src="https://adm.shinobi.jp/s/4107c007bc1c0bb67e95ca371e45a997"></script>
+<!-- admax -->
+</div>
 <p class="help">遊び方：マウス移動・タッチドラッグ・←→キーでパドルを動かします。「モード切替」ボタンで通常モードとバイバイモードを切り替えられます（切り替えるとゲームは最初から始まります）。【通常モード】ふつうのブロック崩しです。玉もブロックも増えません。【バイバイモード】ボールがブロックに当たって壊れると、その瞬間に場のボールが2倍になり、同時に残りのブロックが4倍になるまで空きマスに新しいブロックが出現します（ブロックは最大120個まで）。ブロックが増えるたびに、場のブロック全体が3/4の大きさに縮小します（最小で元の1/4まで）。増殖で現れたブロック（白い枠付き）を壊してもボールは2倍になりますが、ブロックの増殖は起きません。硬いブロック（濃い色）は2ヒットで破壊。全部壊すとステージクリア。全てのボールを落とすとライフ-1、ライフ0でゲームオーバーです。</p>
 </div>
 <script>
@@ -154,6 +164,7 @@ function step(){
   draw();
 }
 function draw(){
+  const _adR=document.getElementById('ad-slot-result');if(_adR)_adR.style.display=(state==='over')?'flex':'none';
   ctx.clearRect(0,0,W,H);
   // stars
   ctx.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<30;i++){ctx.fillRect((i*173)%W,(i*97+((frame/2)|0))%H,2,2);}
